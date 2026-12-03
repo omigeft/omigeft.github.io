@@ -2,98 +2,389 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Personal academic homepage" />
+  <title>Personal Homepage</title>
 
-<title>My Personal Homepage</title>
+  <!-- Markdown rendering and GitHub Markdown styles -->
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/github-markdown-css@5/github-markdown.min.css"
+  />
 
-<!-- Markdown renderer -->
-<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <style>
+    :root {
+      --background: #ffffff;
+      --text: #24292f;
+      --muted: #656d76;
+      --link: #0969da;
+      --border: #d0d7de;
+      --surface: #f6f8fa;
+      --max-width: 1000px;
+    }
 
-<!-- GitHub Markdown styling -->
-<link rel="stylesheet"
-href="https://cdn.jsdelivr.net/npm/github-markdown-css/github-markdown.min.css">
+    * {
+      box-sizing: border-box;
+    }
 
-<style>
-body {
-    background: #ffffff;
-    margin: 0;
-    padding: 40px 20px;
-    font-family: Arial, sans-serif;
-}
+    body {
+      margin: 0;
+      background: var(--background);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+        Helvetica, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+    }
 
-.container {
-    max-width: 900px;
-    margin: auto;
-}
+    a {
+      color: var(--link);
+      text-decoration: none;
+    }
 
-.markdown-body {
-    background: transparent;
-    font-size: 16px;
-}
+    a:hover {
+      text-decoration: underline;
+    }
 
-.status {
-    text-align: center;
-    color: #888;
-    margin-top: 50px;
-}
-</style>
+    .container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 36px 28px 60px;
+    }
+
+    header {
+      display: flex;
+      gap: 30px;
+      align-items: flex-start;
+      margin-bottom: 36px;
+    }
+
+    .avatar {
+      width: 150px;
+      height: 150px;
+      border-radius: 8px;
+      object-fit: cover;
+      background: var(--surface);
+      flex-shrink: 0;
+    }
+
+    h1 {
+      font-size: 30px;
+      line-height: 1.25;
+      margin: 0 0 8px;
+    }
+
+    .bio {
+      color: var(--muted);
+      margin: 8px 0;
+    }
+
+    .profile-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+      margin-top: 12px;
+    }
+
+    section {
+      margin-top: 32px;
+    }
+
+    h2 {
+      font-size: 22px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    .content-card {
+      margin-bottom: 18px;
+    }
+
+    .content-card h3 {
+      font-size: 17px;
+      margin: 0 0 4px;
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    .loading,
+    .error {
+      color: var(--muted);
+      padding: 12px 0;
+    }
+
+    .error {
+      color: #cf222e;
+    }
+
+    /* README content is rendered in its own section */
+    .markdown-body {
+      font-size: 15px;
+      line-height: 1.7;
+      background: transparent;
+    }
+
+    .markdown-body img {
+      max-width: 100%;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      margin-top: 48px;
+      padding-top: 18px;
+      color: var(--muted);
+      font-size: 13px;
+      text-align: center;
+    }
+
+    @media (max-width: 650px) {
+      .container {
+        padding: 24px 18px 40px;
+      }
+
+      header {
+        flex-direction: column;
+        gap: 18px;
+      }
+
+      .avatar {
+        width: 120px;
+        height: 120px;
+      }
+
+      h1 {
+        font-size: 26px;
+      }
+    }
+  </style>
 </head>
 
 <body>
+  <main class="container">
 
-<div class="container">
+    <!-- Personal profile -->
+    <header>
+      <img
+        id="avatar"
+        class="avatar"
+        src=""
+        alt="Profile avatar"
+        hidden
+      />
 
-    <article id="content" class="markdown-body">
-        <p class="status">Loading profile...</p>
-    </article>
+      <div>
+        <h1 id="name">Your Name</h1>
+        <div id="username" class="muted">@username</div>
+        <p id="bio" class="bio">
+          Researcher / Student / Developer
+        </p>
 
-</div>
+        <div class="profile-links" id="profileLinks">
+          <a id="githubLink" href="#" target="_blank" rel="noopener">
+            GitHub
+          </a>
+        </div>
+      </div>
+    </header>
 
-<script>
+    <!-- About -->
+    <section id="about">
+      <h2>About Me</h2>
+      <div id="aboutContent">
+        <p>
+          Welcome to my homepage. I am interested in research and technology.
+        </p>
+      </div>
+    </section>
 
-// Your GitHub username
-const username = "omigeft";
+    <!-- Research interests -->
+    <section id="research">
+      <h2>Research Interests</h2>
+      <div id="researchContent">
+        <p>Computer Vision, Machine Learning, Artificial Intelligence</p>
+      </div>
+    </section>
 
-// Read the Profile README repository.
-// This is NOT the GitHub Pages repository.
-const readmeUrl =
-    `https://api.github.com/repos/${username}/${username}/readme`;
+    <!-- Education -->
+    <section id="education">
+      <h2>Education</h2>
+      <div id="educationContent">
+        <div class="content-card">
+          <h3>Your University</h3>
+          <div class="muted">Degree · Year – Year</div>
+        </div>
+      </div>
+    </section>
 
-async function loadProfile() {
+    <!-- Publications -->
+    <section id="publications">
+      <h2>Selected Publications</h2>
+      <div id="publicationContent">
+        <p>Publication information will be added here.</p>
+      </div>
+    </section>
 
-    const content = document.getElementById("content");
+    <!-- Experience -->
+    <section id="experience">
+      <h2>Experience</h2>
+      <div id="experienceContent">
+        <p>Research and professional experience.</p>
+      </div>
+    </section>
 
-    try {
+    <!-- Profile README -->
+    <section id="readmeSection">
+      <h2>More About Me</h2>
+      <div id="readmeContent" class="markdown-body">
+        <p class="loading">Loading Profile README...</p>
+      </div>
+    </section>
 
-        const response = await fetch(readmeUrl, {
-            headers: {
-                "Accept": "application/vnd.github.raw+json"
-            }
+    <!-- Contact -->
+    <section id="contact">
+      <h2>Contact</h2>
+      <div id="contactContent">
+        <p>
+          GitHub:
+          <a id="contactGithub" href="#" target="_blank" rel="noopener">
+            GitHub Profile
+          </a>
+        </p>
+      </div>
+    </section>
+
+    <footer>
+      <span id="footerText">Personal Homepage</span>
+    </footer>
+
+  </main>
+
+  <!-- Markdown parser and HTML sanitizer -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3/dist/purify.min.js"></script>
+
+  <script>
+    // Replace this with your GitHub username.
+    const username = "omigeft";
+
+    const githubProfileUrl = `https://github.com/${username}`;
+    const apiBase = `https://api.github.com/users/${username}`;
+
+    // Load public GitHub profile information.
+    async function loadGitHubProfile() {
+      try {
+        const response = await fetch(apiBase);
+
+        if (!response.ok) {
+          throw new Error(`GitHub API returned ${response.status}`);
+        }
+
+        const user = await response.json();
+
+        document.title = `${user.name || user.login} | Personal Homepage`;
+
+        document.getElementById("name").textContent =
+          user.name || user.login;
+
+        document.getElementById("username").textContent =
+          `@${user.login}`;
+
+        document.getElementById("bio").textContent =
+          user.bio || "Welcome to my personal homepage.";
+
+        const avatar = document.getElementById("avatar");
+        avatar.src = user.avatar_url;
+        avatar.hidden = false;
+
+        const githubLink = document.getElementById("githubLink");
+        githubLink.href = githubProfileUrl;
+
+        const contactGithub = document.getElementById("contactGithub");
+        contactGithub.href = githubProfileUrl;
+
+        const links = document.getElementById("profileLinks");
+
+        if (user.blog) {
+          const website = document.createElement("a");
+          website.href = user.blog.startsWith("http")
+            ? user.blog
+            : `https://${user.blog}`;
+          website.textContent = "Website";
+          website.target = "_blank";
+          website.rel = "noopener";
+          links.appendChild(website);
+        }
+
+        if (user.twitter_username) {
+          const twitter = document.createElement("a");
+          twitter.href =
+            `https://twitter.com/${user.twitter_username}`;
+          twitter.textContent = "Twitter / X";
+          twitter.target = "_blank";
+          twitter.rel = "noopener";
+          links.appendChild(twitter);
+        }
+
+        document.getElementById("footerText").textContent =
+          `© ${new Date().getFullYear()} ${user.name || user.login}`;
+
+      } catch (error) {
+        console.error("Failed to load GitHub profile:", error);
+      }
+    }
+
+    // Load the Profile README from username/username.
+    // This does NOT read the username.github.io repository.
+    // It also does NOT request the GitHub repository list.
+    async function loadProfileReadme() {
+      const readmeContent = document.getElementById("readmeContent");
+
+      try {
+        const url =
+          `https://api.github.com/repos/${username}/${username}/readme`;
+
+        const response = await fetch(url, {
+          headers: {
+            Accept: "application/vnd.github.raw+json"
+          }
         });
 
         if (!response.ok) {
-            throw new Error("Unable to load Profile README");
+          if (response.status === 404) {
+            throw new Error(
+              "Profile README not found. Please check that your " +
+              "username/username repository contains a README.md."
+            );
+          }
+
+          throw new Error(`GitHub API returned ${response.status}`);
         }
 
         const markdown = await response.text();
 
-        // Render Markdown as HTML
-        content.innerHTML = marked.parse(markdown);
+        const html = marked.parse(markdown);
 
-    } catch (error) {
+        // Sanitize HTML before inserting it into the page.
+        readmeContent.innerHTML = DOMPurify.sanitize(html);
 
-        content.textContent =
-            "Unable to load GitHub Profile README. " +
-            "Please check your username and repository.";
+      } catch (error) {
+        console.error("Failed to load Profile README:", error);
 
+        readmeContent.innerHTML = "";
+        const message = document.createElement("p");
+        message.className = "error";
+        message.textContent = error.message;
+        readmeContent.appendChild(message);
+      }
     }
-}
 
-// Load on every page visit
-loadProfile();
-
-</script>
-
+    // Initialize the page.
+    loadGitHubProfile();
+    loadProfileReadme();
+  </script>
 </body>
 </html>
